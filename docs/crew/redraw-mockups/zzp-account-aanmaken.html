@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1322">
+<title>Account aanmaken · Next2Care Planning</title>
+<link rel="stylesheet" href="style.css">
+<style>body:not(.klaar) .done-panel{display:none} body.klaar .formcard{display:none} body.klaar .hero-steps li:first-child b{background:var(--gold);color:var(--on-gold)}</style>
+</head>
+<body class="" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/></symbol><symbol id="i-wait" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-usercheck" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol></svg>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" aria-label="Next2Care Planning, naar start"><img src="../../../public/next2care-logo.png" alt="" width="38" height="32"><span><span class="wordmark">NEXT<b>2</b>CARE</span></span></a>
+    
+    <div class="topbar-right">
+      
+      <div class="lang" role="group" aria-label="Taal"><button type="button" aria-pressed="true">NL</button><button type="button" aria-pressed="false">EN</button></div>
+      
+    </div>
+  </div>
+</header>
+<main id="inhoud">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Voor zzp'ers in de zorg</span>
+        <h1 class="h-hero">Account aanmaken als <span class="gold">zzp'er</span></h1>
+        <p class="lead">Maak je account aan met je eigen naam. Na goedkeuring door Next2Care zie je de diensten die voor jou klaarstaan en bevestig of wijs je ze af.</p>
+      </div>
+      <ol class="steps hero-steps" aria-label="Zo werkt het">
+        <li><b>1</b><div><strong>Account aanmaken</strong><span>Je naam, contactgegevens en functie. Duurt twee minuten.</span></div></li>
+        <li><b>2</b><div><strong>Next2Care keurt goed</strong><span>We bellen je kort voor een kennismaking en controleren je gegevens.</span></div></li>
+        <li><b>3</b><div><strong>Diensten bevestigen</strong><span>Je ziet diensten die bij je passen. Jij kiest: bevestigen of afwijzen.</span></div></li>
+        <li class="self"><span><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Je werkt als zelfstandige</strong><span>Je kiest zelf welke diensten je aanneemt en tegen welk tarief, en je mag ook voor anderen werken. Je eigen verzekering en Wtza-melding regel je zelf.</span></div></li>
+      </ol>
+
+      <div class="card formcard">
+        <h2 class="h2">Jouw gegevens</h2>
+        <p class="muted" style="font-size:15px">Alle velden zijn verplicht, tenzij anders vermeld.</p>
+        <form class="form" action="?klaar" onsubmit="event.preventDefault();location.search='klaar'">
+          <div class="two">
+            <div class="field"><label for="vn">Voornaam</label><input class="input" id="vn" autocomplete="given-name" value="Sanne"></div>
+            <div class="field"><label for="an">Achternaam</label><input class="input" id="an" autocomplete="family-name" value="de Vries"></div>
+          </div>
+          <div class="field"><label for="em">E-mailadres</label><input class="input" id="em" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
+          <div class="field"><label for="tel">Telefoonnummer</label><input class="input" id="tel" type="tel" autocomplete="tel" placeholder="06 12345678"><span class="hint">Voor de kennismaking en als er iets verandert aan een dienst.</span></div>
+          <fieldset>
+            <legend class="legend">Functie(s)</legend>
+            <span class="hint" style="font-size:14px;color:var(--muted)">Kies alles wat bij je past.</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox"><span><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Verpleegkundige</span></label>
+              <label class="chip"><input type="checkbox" checked><span><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Verzorgende IG</span></label>
+              <label class="chip"><input type="checkbox"><span><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Helpende</span></label>
+              <label class="chip"><input type="checkbox"><span><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Begeleider</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="kvk">KvK-nummer <span class="opt">(optioneel)</span></label><input class="input" id="kvk" inputmode="numeric" placeholder="8 cijfers"><span class="hint">Heb je het nog niet bij de hand? Je kunt het later toevoegen in je profiel.</span></div>
+          <div class="field"><label for="pw">Wachtwoord</label><input class="input" id="pw" type="password" autocomplete="new-password" value="zorgweek2026" aria-describedby="pw-rules">
+            <ul class="rules" id="pw-rules">
+              <li class="ok"><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Minstens 10 tekens</li>
+              <li class="ok"><svg class="i i-s" aria-hidden="true"><use href="#i-check"/></svg>Minstens 1 cijfer</li>
+              <li><svg class="i i-s" aria-hidden="true"><use href="#i-open"/></svg>Niet hetzelfde als je e-mailadres</li>
+            </ul>
+          </div>
+          <label class="check"><input type="checkbox"><span>Ik heb de <a href="#">voorwaarden</a> en de <a href="#">privacyverklaring</a> gelezen.</span></label>
+          <button class="btn btn-gold btn-big btn-block" type="submit">Account aanmaken</button>
+          <p class="fine">Al een account? <a href="login.html">Inloggen</a></p>
+        </form>
+      </div>
+
+      <div class="card done-panel" role="status">
+        <span class="done-ico"><svg class="i i-l" aria-hidden="true"><use href="#i-done"/></svg></span>
+        <span class="eyebrow">Account aangemaakt</span>
+        <h2 class="h1" style="margin-top:14px">Bedankt, <span class="gold">Sanne</span></h2>
+        <p class="lead" style="margin-top:14px;color:var(--cream)">Je account wacht op goedkeuring door Next2Care. Je krijgt bericht zodra je diensten kunt zien.</p>
+        <ul class="next-steps">
+          <li><svg class="i " aria-hidden="true"><use href="#i-mail"/></svg><span>We hebben een bevestiging gestuurd naar <b style="font-weight:500">sanne.devries@voorbeeld.nl</b>.</span></li>
+          <li><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg><span>Meestal hoor je binnen 2 werkdagen van ons.</span></li>
+          <li><svg class="i " aria-hidden="true"><use href="#i-info"/></svg><span>Vragen? Mail naar <a href="mailto:info@next2care.nl">info@next2care.nl</a>.</span></li>
+        </ul>
+        <a class="btn btn-line" href="login.html">Naar inloggen</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>if(location.search.indexOf('klaar')>-1)document.body.classList.add('klaar');</script>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>Next2Care · KvK 94831912 · <a href="mailto:info@next2care.nl">info@next2care.nl</a></span>
+    <span class="links"><a href="#">Privacyverklaring</a><a href="#">Voorwaarden</a><a class="up" href="#top"><svg class="i i-s" aria-hidden="true"><use href="#i-up"/></svg>Naar boven</a></span>
+    <span class="branch">Aangedreven door <a href="https://branch.nu" rel="noopener">Branch</a></span>
+  </div>
+</footer>
+
+<button class="totop" type="button" aria-label="Terug naar boven" onclick="window.scrollTo({top:0})"><svg class="i " aria-hidden="true"><use href="#i-up"/></svg></button>
+<script>(function(){var b=document.querySelector('.totop');function f(){b.classList.toggle('show',window.scrollY>500)}addEventListener('scroll',f,{passive:true});f();})();</script>
+</body>
+</html>

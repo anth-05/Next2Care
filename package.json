@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.2.5",
     "@fontsource/plus-jakarta-sans": "5.2.5",
+    "@fontsource/poppins": "^5.2.5",
     "bcryptjs": "2.4.3",
     "mongoose": "8.9.5",
     "next": "15.5.4",

@@ -1,0 +1,23 @@
+# Redraw mockups: self-review (2 Dec 2026)
+
+Art director + Designer. Reviewed every screenshot in `shots/` at 390 and 1440 px, then did a second hostile pass, reading them as the client's most critical designer friend would ("would Jay understand this in 5 seconds, and does it look like next2care.nl?").
+
+## Weaknesses found and fixed
+
+1. **Gold meant two things on Jay's home.** "Today" (wo 2) was in gold in the "Deze week" list, while gold also marks open diensten. A gold row that was fully staffed read like a problem. Fix: today is now bold cream with a small muted "vandaag" label. Gold is only used for things that need Jay (open diensten, counts in Te doen, primary buttons).
+2. **The numbers didn't add up between screens.** The planner screen said De Linde had 18 of 20 diensten filled, while Jay's home said De Linde had 8 of 9. The zzp'er was also offered a Friday dienst that Noor Hendriks already had in Jay's planning, and the cancellation deadline for that offer had already passed. A client spots this immediately and stops trusting the mockup. Fix: one fictional data set across all six screens (22 diensten, 18 filled, 4 open; De Linde 8/9 with the open one on Saturday, where Lotte's sign-up is), offers moved to dates that don't clash, and the cancellation line rewritten as "Kosteloos afzeggen kan tot 48 uur voor de start."
+3. **Things looked broken in the full-page captures and on desktop.** The left rail ended at 900 px on long pages, so the bottom half was bare navy. The phone tab bar was drawn halfway down the page. The phone header was too crowded: the wordmark ran into the NL | EN switch. Fix: the rail is now a full-height column with sticky contents. Captures are taken at full height, so fixed bars sit where they would on a phone. Below 600 px the bell moves out of the header, the wordmark is a bit smaller, and the second header button ("Naar planning") is hidden because the tab bar already has Planning.
+4. **The sign-up page made a zzp'er scroll past marketing before reaching the form.** On the phone the three "Zo werkt het" steps sat above the form. On desktop the heading broke over three lines ("Account / aanmaken / als zzp'er"). Fix: on the phone the form now comes right after the intro and the steps follow it. On desktop the copy column is wider, so the heading takes two lines. The empty space under the steps now holds the required self-employment line: you choose your own diensten and rate, and you may work for others (legal B-PAGE-5, Wet DBA).
+5. **The "Functie(s)" label rendered tiny and letter-spaced.** It shared a class name with the overview legend. Fix: the legend was renamed to `.key`. The password rule that isn't met yet now shows a neutral dashed circle instead of a red-looking cross, so an empty field no longer reads as an error.
+6. **Small buttons on the phone were 36 px tall** (Goedkeuren / Afwijzen in Te doen). Fix: they are 44 px minimum on touch screens and below 600 px.
+7. **The zzp'er's home was missing two of the four R6 blocks** (gewerkte uren, beschikbaarheid). The desktop right column was also half empty. Fix: a compact "52,5 uur gewerkt" row and a "Beschikbaarheid" row with "Aanpassen" now sit under Mijn diensten. Long wrapping lines in Mijn diensten were split into a time line and a place line.
+
+## Still open (for Genisis / Jay)
+- redraw.md asks for **solid gold for Bevestigd/Geplaatst**. In the planning lists that makes the filled diensten the loudest items, while Jay mostly needs to spot the gaps. To soften this, open diensten also get gold "Open" text in the "who" column, plus the gold outline. If Jay finds the list too busy, swap the two: Bevestigd as a quiet cream outline and Open as solid gold. That is a one-token change in `style.css` (`.st-bevestigd`, `.st-open`).
+- Planner sees "Aangeboden" and "Wacht op Next2Care" on their own lines. Check with Jay whether planners should see names before Next2Care approves.
+
+## Checks run
+- Text contrast (WCAG, against navy #0F1322 / card #151A2D): cream 16.3, muted 8.3 / 7.8, gold 7.9, rose 8.5, slate text on slate 7.1, muted on the approve row 6.3, gold on the approve row 6.0, placeholder 6.0, text on gold 7.7.
+- No horizontal scroll at 390 px on any page (measured with Playwright).
+- Banned-list sweep: no gradients, blur, glass, shadows, emoji, teal or neon. One accent colour. Poppins throughout. No cards inside cards: sub-items are rows split by hairlines. No identical 3-card rows. Headings are left-aligned.
+- Back-to-top button appears after 500 px of scroll (checked in the browser). A "Naar boven" link is in the footer of every long page.

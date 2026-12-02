@@ -1,0 +1,105 @@
+<title>Next2Care Planning · ontwerp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
+<style>
+/* Layout: one dark column like next2care.nl; segmented tabs per screen; phone screenshot scrolls inside a phone frame */
+:root {
+  --navy: #0F1322; --band: #151A2D; --deep: #0B0E1A; --cream: #F5F0E6; --muted: #A8AEC0;
+  --line: rgba(245,240,230,.14); --gold: #C4A47C; --gold-hi: #D9BF99; --on-gold: #12152A;
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--navy); color: var(--cream); font: 16px/1.6 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 12px; padding-block: 16px; }
+header img { height: 30px; width: auto; }
+.wordmark { font-weight: 700; letter-spacing: .14em; font-size: 15px; }
+.wordmark span { color: var(--gold); }
+.intro { padding-block: 32px 8px; display: grid; gap: 10px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--gold); }
+.lead { margin: 0; color: var(--muted); max-width: 62ch; }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--navy); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
+.tabs .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+.tabs button { flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--cream); font: 500 14px var(--font); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.tabs button:focus-visible, .open:focus-visible, a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.panel { padding-block: 28px 48px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .panel { grid-template-columns: 360px minmax(0, 1fr); align-items: start; } }
+.phone { width: min(360px, 100%); height: min(720px, 78vh); margin: 0 auto; border: 10px solid #1B2239; border-radius: 40px; overflow-y: auto; background: var(--navy); scrollbar-width: thin; }
+.phone img { display: block; width: 100%; height: auto; }
+.side { display: grid; gap: 16px; min-width: 0; }
+.side h2 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+.side p { margin: 0; color: var(--muted); max-width: 60ch; }
+.req { display: flex; flex-wrap: wrap; gap: 8px; }
+.req span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--cream); }
+.desk { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+.desk img { display: block; width: 100%; height: auto; }
+.hint { font-size: 13px; color: var(--muted); }
+.questions { background: var(--band); padding-block: 32px; }
+.questions ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 10px; max-width: 70ch; color: var(--muted); }
+.questions b { color: var(--cream); font-weight: 500; }
+footer { background: var(--deep); padding-block: 20px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--cream); }
+#top-btn { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); background: var(--band); color: var(--cream); font-size: 20px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header><div class="wrap"><img src="logo.png" alt="" width="36" height="30"><span class="wordmark">NEXT<span>2</span>CARE</span></div></header>
+
+<section class="wrap intro">
+  <span class="eyebrow">Nieuw ontwerp · ter goedkeuring</span>
+  <h1>De planning in de <em>huisstijl</em> van Next2Care</h1>
+  <p class="lead">Zo ziet het planningssysteem eruit na de feedback van Jay: overzichtelijk, in de kleuren en letters van next2care.nl, en voor zzp'ers met twee knoppen per dienst. Dit zijn ontwerpen met voorbeeldnamen; de werking zit er al onder.</p>
+</section>
+
+<nav class="tabs" aria-label="Schermen"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap"><section class="panel" id="panel" role="tabpanel" aria-live="polite"></section></main>
+
+<section class="questions"><div class="wrap">
+  <span class="eyebrow">Graag een antwoord van Jay</span>
+  <ol>
+    <li><b>Open dienst bevestigen:</b> mag een zzp'er die direct krijgen (wie het eerst komt), of keurt Jay het eerst goed? Nu keurt Jay het goed.</li>
+    <li><b>Wat ziet de planner:</b> mag de planner van de zorginstelling al namen zien van zzp'ers die zich aanmelden, of pas na Jay's goedkeuring?</li>
+    <li><b>Kleur van bevestigde diensten:</b> bevestigd is nu goud. Liever rustig, zodat alleen open plekken opvallen?</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap"><span>Next2Care · KvK 94831912 · info@next2care.nl</span><span>Aangedreven door <a href="https://branch.nu" target="_blank" rel="noopener">Branch</a></span></div></footer>
+<button id="top-btn" aria-label="Naar boven" hidden>↑</button>
+
+<script>
+const screens = [
+  { id: "jay", tab: "Jay · overzicht", title: "Overzicht voor Jay", text: "Eén lijst met wat op Jay wacht (aanmeldingen, nieuwe zzp-accounts, uren) en per dag hoeveel diensten nog open staan. Goedkeuren kan direct vanaf hier. Vijf menu-items in plaats van elf.", req: ["Overzichtelijk", "Dashboard alle instellingen", "Aanmeldingen goedkeuren"], phone: "phone/jay-overzicht-390.jpg", desk: "desktop/jay-overzicht-1200.jpg" },
+  { id: "planning", tab: "Jay · planning", title: "Planning per week", text: "Alle diensten van alle zorginstellingen per dag, elke dienst op één regel: tijd, instelling, functie, wie er komt of 'Open'. Aanmeldingen goedkeuren of afwijzen in de regel zelf.", req: ["Live planning", "Diensten invoeren", "Wijzigingen beheren"], phone: "phone/jay-planning-390.jpg", desk: "desktop/jay-planning-1200.jpg" },
+  { id: "zzp", tab: "Zzp'er · diensten", title: "De zzp'er: Bevestigen of Afwijzen", text: "De zzp'er ziet alleen de diensten die Next2Care voor hem of haar heeft klaargezet. Bij elke dienst: datum, adres, tarief en twee knoppen. Daaronder de eigen diensten, gewerkte uren en beschikbaarheid.", req: ["Alleen diensten van Jay", "Bevestigen of afwijzen", "Persoonlijk overzicht"], phone: "phone/zzp-diensten-390.jpg" },
+  { id: "aanmaken", tab: "Account aanmaken", title: "Zelf een account aanmaken", text: "Zzp'ers maken zelf een account met hun eigen naam. Deze pagina kan achter de knop 'Aanmelden als zzp'er' op next2care.nl. Het account wacht op goedkeuring door Jay.", req: ["Eigen naam", "Eigen account"], phone: "phone/zzp-account-aanmaken-390.jpg" },
+  { id: "klaar", tab: "Na aanmelden", title: "Na het aanmaken", text: "Na het aanmaken ziet de zzp'er dat het account wacht op Next2Care. Pas na goedkeuring zijn diensten te zien.", req: ["Goedkeuring door Jay"], phone: "phone/zzp-account-aanmaken-klaar-390.jpg" },
+  { id: "planner", tab: "Planner", title: "Planner van een zorginstelling", text: "De planner ziet alleen de eigen instelling: per dag hoeveel diensten gevuld zijn, wie er komt, en een knop om direct een dienst toe te voegen. Geen roosters meer per e-mail.", req: ["Eigen account per instelling", "Diensten direct invoeren"], phone: "phone/planner-planning-390.jpg" },
+  { id: "login", tab: "Inloggen", title: "Inloggen", text: "Inloggen in dezelfde stijl als de website, met een link om als zzp'er een account aan te maken.", req: ["Eigen accounts"], phone: "phone/login-390.jpg" },
+];
+const tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
+function show(id, focus) {
+  const s = screens.find(x => x.id === id) || screens[0];
+  [...tabs.children].forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === s.id)));
+  panel.innerHTML = `<div class="phone" tabindex="0" aria-label="Telefoonweergave, scroll om alles te zien"><img src="${s.phone}" alt="${s.title} op een telefoon" width="390"></div>
+    <div class="side"><h2>${s.title}</h2><p>${s.text}</p><div class="req" aria-label="Eisen die dit scherm invult">${s.req.map(r => `<span>${r}</span>`).join("")}</div>
+    ${s.desk ? `<div class="desk"><img src="${s.desk}" alt="${s.title} op een laptop" width="1200" loading="lazy"></div>` : `<p class="hint">Scroll in de telefoon om het hele scherm te zien.</p>`}</div>`;
+  try { history.replaceState(null, "", "#" + s.id); } catch {}
+  if (focus) tabs.querySelector(`[data-id="${s.id}"]`).focus();
+}
+screens.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.role = "tab"; b.dataset.id = s.id; b.textContent = s.tab; b.onclick = () => show(s.id); tabs.appendChild(b); });
+tabs.addEventListener("keydown", e => { if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return; const i = screens.findIndex(s => s.id === tabs.querySelector('[aria-selected="true"]').dataset.id); const n = (i + (e.key === "ArrowRight" ? 1 : -1) + screens.length) % screens.length; show(screens[n].id, true); });
+show(location.hash.slice(1));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+const top = document.getElementById("top-btn");
+addEventListener("scroll", () => { top.hidden = scrollY < innerHeight * 0.8; }, { passive: true });
+top.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+</script>
