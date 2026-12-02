@@ -48,5 +48,5 @@ Lesson (added to decisions): the client's own site is the brand source, not our 
 **Public**: Inloggen · Account aanmaken (zzp'er) · Wachtwoord vergeten via Jay.
 
 ## Open questions for Jay (do not block the build)
-1. Wording: Jay says "diensten"; the legal check advised "opdracht" (Wet DBA). Proposal: use "dienst" in the app as Jay does, and keep the zzp'er's free choice visible (Bevestigen/Afwijzen). Jay confirms after asking his lawyer.
+1. Wording: Jay says "diensten"; the legal check advised "opdracht" (Wet DBA). **Owner decision 2026-12-02 21:21: keep in mind.** The app uses "dienst" as Jay does, the zzp'er's free choice stays visible (Bevestigen/Afwijzen), and this stays on the owner's legal to-do list until Jay's lawyer has confirmed it. All UI wording comes from the i18n files, so switching to "opdracht" later is one text change, not a rebuild.
 2. Should a zzp'er's "Bevestigen" on an open dienst be final (first come, first served) or wait for Jay? Default now: waits for Jay (original requirement R5).
