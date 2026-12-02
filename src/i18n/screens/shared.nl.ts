@@ -1,0 +1,33 @@
+/** Extra shared screen keys (/meldingen, /account, bell) not in copy.nl-en.md (Dutch, source of truth). */
+export const sharedNl = {
+  "shared.meta.title": "{page} · Next2Care Planning",
+
+  "shared.notifications.allRead": "Je hebt alles gelezen.",
+  "shared.notifications.new": "Nieuw",
+
+  "shared.account.lead": "Je gegevens, wachtwoord, taal en meldingen.",
+  "shared.account.name": "Naam",
+  "shared.account.email": "E-mailadres",
+  "shared.account.role": "Rol",
+  "shared.account.password.otherSessions": "Na het wijzigen word je op je andere apparaten uitgelogd.",
+  "shared.account.notify.save": "Meldingen opslaan",
+  "shared.account.notify.none": "Voor jouw rol zijn er geen meldingen om uit te zetten.",
+  "shared.account.notify.always": "Meldingen over je account, zoals een verwijderverzoek, krijg je altijd.",
+  "shared.account.sessions.title": "Inloggen",
+  "shared.account.logoutAll.hint": "Ergens ingelogd gebleven, bijvoorbeeld op een gedeelde computer? Log dan overal uit.",
+  "shared.account.logoutAll.confirm.title": "Op alle apparaten uitloggen?",
+  "shared.account.logoutAll.confirm.body": "Je wordt overal uitgelogd, ook op dit apparaat. Daarna log je opnieuw in.",
+  "shared.account.data.title": "Jouw gegevens",
+  "shared.account.export": "Mijn gegevens downloaden",
+  "shared.account.export.hint": "Een JSON-bestand met je account, meldingen en wat je in de app hebt vastgelegd.",
+  "shared.account.delete": "Account verwijderen aanvragen",
+  "shared.account.delete.hint": "Next2Care verwerkt je verzoek. Gegevens die we wettelijk moeten bewaren, zoals voor facturen, houden we apart.",
+  "shared.account.delete.confirm.title": "Account laten verwijderen?",
+  "shared.account.delete.confirm.body": "Next2Care verwerkt je verzoek. Tot die tijd kun je gewoon inloggen, en je kunt het verzoek nog intrekken.",
+  "shared.account.delete.confirm.button": "Verwijdering aanvragen",
+  "shared.account.delete.pending": "Verwijderverzoek ingediend op {date}. Next2Care neemt het in behandeling.",
+  "shared.account.delete.withdraw": "Verzoek intrekken",
+  "shared.account.delete.done": "Verwijderverzoek ingediend",
+  "shared.account.delete.withdrawn": "Verwijderverzoek ingetrokken",
+  "shared.account.admin.noDelete": "Een beheeraccount laat je verwijderen door een andere beheerder van Next2Care.",
+} as const;
