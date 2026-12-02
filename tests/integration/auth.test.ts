@@ -25,7 +25,7 @@ describe.skipIf(!HAS_DB)("auth: invites, login, sessions, reset", () => {
     expect(info.institutionName).toBe(inst.doc.name);
 
     await expectAppError(consumeToken("invite", raw, PASSWORD, { acceptTerms: false }), "validation", "terms.error.unchecked");
-    await expectAppError(consumeToken("invite", raw, "wachtwoord", { acceptTerms: true }), "validation", "password.error.short");
+    await expectAppError(consumeToken("invite", raw, "kort", { acceptTerms: true }), "validation", "password.error.short");
     await expectAppError(consumeToken("invite", raw, "Wachtwoord2026", { acceptTerms: true }), "validation", "password.error.common");
     // failures above did not burn the token
     const { session, actor } = await consumeToken("invite", raw, PASSWORD, { acceptTerms: true });

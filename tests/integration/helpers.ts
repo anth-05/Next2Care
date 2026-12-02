@@ -35,8 +35,12 @@ export function useTestDb(name: string): void {
     setClock(null);
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
+    // reset the cached connection in src/lib/db.ts (mutate: the module keeps a reference to this object)
     const g = globalThis as unknown as { _mongoose?: { conn: unknown; promise: unknown } };
-    if (g._mongoose) g._mongoose = { conn: null, promise: null };
+    if (g._mongoose) {
+      g._mongoose.conn = null;
+      g._mongoose.promise = null;
+    }
   });
 }
 

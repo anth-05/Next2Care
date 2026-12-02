@@ -98,8 +98,8 @@ describe.skipIf(!HAS_DB)("opdrachten: create, edit, cancel, lists (D4)", () => {
     await expectAppError(updateShift(planner, id, { function: "helpende" }), "rule", "errors.shift.functionLocked");
     await updateShift(admin, id, { breakMin: 45 });
     expect(await Notification.countDocuments({ user: zzp.id, type: "changed" })).toBe(1);
-    expect(await Notification.countDocuments({ user: planner.id, type: "changed" })).toBe(1);
-    expect(await Notification.countDocuments({ user: admin.id, type: "changed" })).toBe(0);
+    expect(await Notification.countDocuments({ user: planner.id, type: "changed" })).toBe(1); // from the admin's edit
+    expect(await Notification.countDocuments({ user: admin.id, type: "changed" })).toBe(1); // only from the planner's edit, not their own
   });
 
   it("cancel with a fixed reason per role, idempotent, not after hours (B-SEC-10)", async () => {

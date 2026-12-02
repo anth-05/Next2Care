@@ -200,7 +200,8 @@ function toDTO(actor: Actor, s: LeanShift, ctx: ViewContext): ShiftDTO {
     urgent: s.urgent,
     notes: s.notes,
     status: s.status,
-    displayStatus: isZzp && s.status === "placed" && !placementMine ? "geplaatst" : deriveStatus(isZzp ? { ...s, signups: [] } : s),
+    // A zzp'er only counts their own pending sign-up (ui-spec 2.2).
+    displayStatus: deriveStatus(isZzp ? { ...s, signups: mySignupDoc ? [mySignupDoc] : [] } : s),
     started: hasStarted(s.date, s.start, t),
     canCancel: canCancel(s),
     signups: isZzp ? [] : s.signups.map((x) => ({ ...zzpRef(ctx, s, x.zzp, actor), status: x.status, rateCents: x.rateCents ?? null, at: iso(x.at)! })),
