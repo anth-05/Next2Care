@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "startedAt": "2026-12-02T20:36:25.167Z",
+  "finishedAt": "2026-12-02T20:36:36.493Z",
+  "commit": "c1c9cbf737824d405e260f402645202cf3c5f7b0",
+  "runUrl": "https://github.com/anth-05/Next2Care/actions/runs/46964730513",
+  "totals": {
+    "tests": 8,
+    "passed": 7,
+    "failed": 1,
+    "fixme": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "axe": [],
+  "screenshots": [],
+  "tests": [
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as admin",
+      "outcome": "passed",
+      "durationMs": 1361
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as plannerA",
+      "outcome": "passed",
+      "durationMs": 980
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as plannerB",
+      "outcome": "passed",
+      "durationMs": 970
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as sanne",
+      "outcome": "passed",
+      "durationMs": 956
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as mehmet",
+      "outcome": "passed",
+      "durationMs": 932
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as lotte",
+      "outcome": "passed",
+      "durationMs": 1058
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as daan",
+      "outcome": "passed",
+      "durationMs": 939
+    },
+    {
+      "project": "setup",
+      "file": "e2e/auth.setup.ts",
+      "title": "auth.setup.ts › log in as terms",
+      "outcome": "failed",
+      "durationMs": 981,
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^\\/akkoord/\u001b[39m\nReceived string:  \u001b[31m\"/planner\"\u001b[39m"
+    }
+  ]
+}
