@@ -1,0 +1,68 @@
+/* Design tokens (docs/crew/design/ui-spec.md section 2). Theme follows prefers-color-scheme;
+   :root[data-theme] can force one. Accent #14687A (D7, contrast). */
+:root {
+  --brand: #0f1322; --brand-ink: #ffffff; --brand-muted: #aab0c4; --brand-accent: #7fd3df; --brand-line: rgba(255, 255, 255, 0.18);
+  --bg: #f3f4f8; --surface: #ffffff; --sunk: #eceef4; --ink: #0f1322; --muted: #596075;
+  --line: #dcdfe8; --control-line: #8c93a6;
+  --accent: #14687a; --accent-ink: #ffffff; --accent-soft: #e0eff2;
+  --danger: #b3261e; --danger-soft: #fbe3e1; --scrim: rgba(15, 19, 34, 0.48);
+  --good: #186a36; --good-soft: #dcf1e3;
+
+  --st-open: #8a4d00; --st-open-soft: #fbecd6;
+  --st-urgent: #b3261e; --st-urgent-soft: #fbe3e1;
+  --st-aangemeld: #4b4fb8; --st-aangemeld-soft: #e6e7fa;
+  --st-aangeboden: #1f5faf; --st-aangeboden-soft: #e1ecfa;
+  --st-geplaatst: #186a36; --st-geplaatst-soft: #dcf1e3;
+  --st-urenIngediend: #14687a; --st-urenIngediend-soft: #e0eff2;
+  --st-urenAkkoord: #22704a; --st-urenAkkoord-soft: #daf0e6;
+  --st-teruggestuurd: #a33a00; --st-teruggestuurd-soft: #fce6d9;
+  --st-gefactureerd: #3d4459; --st-gefactureerd-soft: #e4e6ee;
+  --st-betaald: #14613a; --st-betaald-soft: #d5eedf;
+  --st-geannuleerd: #5e6478; --st-geannuleerd-soft: #eceef4;
+
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 20px;
+  --shadow-1: 0 4px 16px rgba(15, 19, 34, 0.1); --shadow-2: 0 16px 40px rgba(15, 19, 34, 0.18);
+  --gutter: 16px; --content-max: 1200px; --tap: 44px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #0a0d18; --brand-line: rgba(255, 255, 255, 0.12);
+    --bg: #0f1322; --surface: #171c2e; --sunk: #12172a; --ink: #e9ebf3; --muted: #9ba2b7;
+    --line: #272d44; --control-line: #727992;
+    --accent: #5cc3d3; --accent-ink: #07222a; --accent-soft: #15303a;
+    --danger: #ff8a80; --danger-soft: #3d1a18; --scrim: rgba(0, 0, 0, 0.6);
+    --good: #6fd194; --good-soft: #17331f;
+    --st-open: #f0a94a; --st-open-soft: #3a2b14;
+    --st-urgent: #ff8a80; --st-urgent-soft: #3d1a18;
+    --st-aangemeld: #a3a6ff; --st-aangemeld-soft: #25264a;
+    --st-aangeboden: #8db8f5; --st-aangeboden-soft: #1a2a44;
+    --st-geplaatst: #6fd194; --st-geplaatst-soft: #17331f;
+    --st-urenIngediend: #5cc3d3; --st-urenIngediend-soft: #15303a;
+    --st-urenAkkoord: #7fd8b0; --st-urenAkkoord-soft: #163328;
+    --st-teruggestuurd: #ffa370; --st-teruggestuurd-soft: #3a2216;
+    --st-gefactureerd: #c0c6d8; --st-gefactureerd-soft: #232a40;
+    --st-betaald: #8be0a8; --st-betaald-soft: #143022;
+    --st-geannuleerd: #a3a9bc; --st-geannuleerd-soft: #1e2336;
+    --shadow-1: 0 4px 16px rgba(0, 0, 0, 0.5); --shadow-2: 0 16px 40px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --brand: #0a0d18; --brand-line: rgba(255, 255, 255, 0.12);
+  --bg: #0f1322; --surface: #171c2e; --sunk: #12172a; --ink: #e9ebf3; --muted: #9ba2b7;
+  --line: #272d44; --control-line: #727992;
+  --accent: #5cc3d3; --accent-ink: #07222a; --accent-soft: #15303a;
+  --danger: #ff8a80; --danger-soft: #3d1a18; --scrim: rgba(0, 0, 0, 0.6);
+  --good: #6fd194; --good-soft: #17331f;
+  color-scheme: dark;
+}
+@media (prefers-contrast: more) {
+  :root { --line: var(--control-line); }
+}
+@media (min-width: 768px) {
+  :root { --gutter: 24px; }
+}
