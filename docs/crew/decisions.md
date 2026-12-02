@@ -41,6 +41,15 @@ Out (v2 list): push/PWA, e-mail sending, 2FA TOTP for admins, invoice/self-billi
 ## D6. Delivery order
 1. Core (one coder, owns `src/server`, `src/models`, auth, i18n, shell, CI) → 2. Screens per role in parallel (admin / planner / zzp) on the core's service API → 3. Chief + Art director review at 1440/390, compliance + legal gate 4 → 4. Render blueprint, README, owner hand-off.
 
+## D7. Rulings on the design review (2026-12-02)
+- Visual idea "het overdrachtsbord" approved: full-width strips with a status edge, shape + label per status, mono for times and money. Teal accent darkened to #14687A (contrast).
+- Distance: no geocoding service in v1 (no third parties, no zzp home location). Show address + "Route" link (opens the visitor's own maps app). Optional postcode-4 and distance → v2.
+- Cancellation terms and payment term: admin-editable settings (`cancellationTerms` text with `termsVersion`, `freeCancelHours`, `paymentTermDays`). The terms version is stored on each placement. Placeholder text until owner + lawyer deliver.
+- €38: the planner sees a neutral note when entering a rate at or below the threshold ("Next2Care bekijkt dit tarief met je"); the full legal warning stays admin-only.
+- Opdracht note: keep, max 200 chars, hint "Alleen praktische info voor aankomst, geen werkinstructies". Arrival info lives on the department.
+- LiveRefresh pauses while a dialog is open or any field has focus.
+- "Uren controleren" / "Wacht op akkoord" replaces "beoordelen" (banned word).
+
 ## Top risks
 1. Legal R1/R2 (Wtta, €38 presumption) sit outside the code: owner + lawyer before 31 Dec 2026.
 2. Render free tier sleeps: first load ~1 min, polling stops when asleep. Upgrade before real use.
