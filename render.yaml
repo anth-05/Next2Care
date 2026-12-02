@@ -1,6 +1,34 @@
-# Render Blueprint: the client demo as a static site.
-# Render runs the build on every push and serves prototype/site/.
+# Render Blueprint for Next2Care.
+# 1) next2care-app: the real planning app (Next.js + MongoDB Atlas), Frankfurt, free plan for now.
+#    Upgrade `plan` to `starter` before real planners and zzp'ers use it (free instances sleep after
+#    15 minutes without traffic: the first visit then takes about a minute and live updates pause).
+# 2) next2care-demo: the static client demo built from prototype/ (no login, sample data).
 services:
+  - type: web
+    name: next2care-app
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MONGODB_URI
+        sync: false # paste the Atlas connection string in the Render dashboard; never commit it
+      - key: MONGODB_DB
+        value: next2care
+      - key: APP_URL
+        sync: false # the public address, e.g. https://next2care-app.onrender.com or your own domain
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: MAIL_PROVIDER
+        value: none
+      - key: ALLOW_DEMO_SEED
+        value: "false"
+
   - type: web
     name: next2care-demo
     runtime: static
