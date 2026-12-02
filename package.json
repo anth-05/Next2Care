@@ -13,7 +13,9 @@
     "i18n:gen": "node scripts/gen-copy.mjs",
     "test": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:seed": "tsx scripts/e2e-seed.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.2.5",
@@ -26,13 +28,16 @@
     "zod": "3.24.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "1.63.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
+    "playwright-core": "1.63.0",
     "tsx": "4.19.2",
     "typescript": "^5",
     "vitest": "3.2.4"

@@ -402,3 +402,47 @@ export async function listOfferCandidates(actor: Actor, shiftId: string, opts: {
   }
   return out;
 }
+
+/* ------------------------------------------------------------------ */
+/* Admin: what blocks "Plaatsing bevestigen" for pending sign-ups?     */
+/* ------------------------------------------------------------------ */
+
+export type SignupBlocker = "function" | "unavailable" | "overlap" | "big" | "inactive" | "started";
+
+/**
+ * Admin: for each given opdracht, the reason a pending sign-up cannot be confirmed right now
+ * (same checks as confirmPlacement), or null when it can. Used by the sign-up review (ui-spec 3.5)
+ * to disable "Plaatsing bevestigen" with the reason in text. Shape: { [shiftId]: { [zzpProfileId]: reason | null } }.
+ */
+export async function listSignupBlockers(actor: Actor, shiftIds: string[]): Promise<Record<string, Record<string, SignupBlocker | null>>> {
+  assertRole(actor, "admin");
+  const ids = parse(z.array(zId).max(500), shiftIds);
+  await connectDb();
+  const shifts = await Shift.find({ _id: { $in: ids.map((i) => oid(i)) } }).lean<IShift[]>();
+  const zzpIds = [...new Set(shifts.flatMap((s) => s.signups.filter((x) => x.status === "pending").map((x) => String(x.zzp))))];
+  const [profiles, users] = await Promise.all([
+    ZzpProfile.find({ _id: { $in: zzpIds } }).lean<IZzpProfile[]>(),
+    User.find({ zzpProfile: { $in: zzpIds } }, { zzpProfile: 1, active: 1 }).lean(),
+  ]);
+  const byId = new Map(profiles.map((p) => [String(p._id), p]));
+  const active = new Set(users.filter((u) => u.active).map((u) => String(u.zzpProfile)));
+  const t = now();
+  const out: Record<string, Record<string, SignupBlocker | null>> = {};
+  for (const s of shifts) {
+    const row: Record<string, SignupBlocker | null> = {};
+    for (const x of s.signups.filter((y) => y.status === "pending")) {
+      const id = String(x.zzp);
+      const p = byId.get(id);
+      let reason: SignupBlocker | null = null;
+      if (!p || p.anonymisedAt || !active.has(id)) reason = "inactive";
+      else if (!p.functions.includes(s.function)) reason = "function";
+      else if (hasStarted(s.date, s.start, t)) reason = "started";
+      else if (isUnavailable(p.unavailable, s.date)) reason = "unavailable";
+      else if (bigGate(s.function, p.checks, t, getConfig().bigCheckMaxMonths)) reason = "big";
+      else if (await findOverlap(p._id, s, s._id)) reason = "overlap";
+      row[id] = reason;
+    }
+    out[String(s._id)] = row;
+  }
+  return out;
+}

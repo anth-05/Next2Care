@@ -1,0 +1,79 @@
+/* Shared parts used by every role: header bell + account link, /meldingen, /account.
+   Imported by Header (so it is always loaded). Class names are prefixed (bell, header-icon, note, sh-). */
+
+/* ---------- Header additions ---------- */
+.header-icon { position: relative; display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 999px; border: 1px solid var(--brand-line); background: transparent; color: var(--brand-ink); cursor: pointer; text-decoration: none; transition: transform 100ms ease-out; font: 600 20px/1 var(--font-sans); }
+.header-icon:active { transform: scale(0.97); }
+.header-icon:focus-visible { outline-color: var(--brand-accent); }
+.header-icon[aria-expanded="true"] { background: var(--brand-line); }
+.header-logout { margin: 0; }
+@media (max-width: 639px) {
+  .header-logout { display: none; } /* logout lives on /account on phones */
+  .site-header .wordmark small { display: none; }
+  .site-header__right { gap: 6px; }
+}
+
+/* ---------- Bell popover (desktop) / sheet (phone) ---------- */
+.bell { position: relative; }
+.bell__badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--brand-accent); color: var(--brand); font: 700 12px/20px var(--font-sans); text-align: center; }
+.bell__panel {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink); padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+  animation: bell-in 160ms ease-out;
+}
+@media (min-width: 640px) {
+  .bell__panel { position: absolute; inset: auto; top: calc(100% + 8px); right: 0; width: 360px; max-height: min(560px, 80dvh); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); transform-origin: top right; padding: 0; }
+}
+@keyframes bell-in { from { opacity: 0; } to { opacity: 1; } }
+.bell__head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+.bell__head h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.bell__close { color: var(--ink); border-color: var(--line); }
+.bell__close:focus-visible { outline-color: var(--accent); }
+.bell__empty { padding: 16px; color: var(--muted); margin: 0; }
+.bell__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; }
+.bell__item { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: start; padding: 12px 16px; min-height: var(--tap); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.bell__item:hover { background: var(--sunk); }
+.bell__item:focus-visible { outline-offset: -2px; }
+.bell__item--unread { background: var(--accent-soft); font-weight: 600; }
+.bell__icon { color: var(--muted); display: inline-flex; padding-top: 1px; }
+.bell__time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.bell__all { display: flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 600; border-top: 1px solid var(--line); }
+
+/* ---------- Page heads (/meldingen, /account) ---------- */
+.sh-narrow { max-width: calc(760px + 2 * var(--gutter)); }
+.sh-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.sh-head h1 { margin: 0 0 4px; }
+.sh-head p { margin: 0; }
+.sh-note { font-size: 14px; line-height: 20px; margin: 8px 0 0; }
+
+/* ---------- /meldingen ---------- */
+.sh-day { margin-bottom: 24px; }
+.sh-day__h { font-size: 14px; line-height: 20px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.note { border-bottom: 1px solid var(--line); }
+.note form { margin: 0; }
+.note__btn { width: 100%; display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: start; text-align: left; padding: 12px 8px; min-height: 48px; border: 0; background: transparent; color: var(--ink); font: 400 16px/24px var(--font-sans); cursor: pointer; }
+.note__btn:hover { background: var(--sunk); }
+.note__btn:focus-visible { outline-offset: -2px; }
+.note--unread .note__btn { background: var(--accent-soft); font-weight: 600; }
+.note__icon { color: var(--muted); display: inline-flex; padding-top: 2px; }
+.note__new { display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-ink); font-size: 12px; line-height: 18px; font-weight: 700; vertical-align: 2px; }
+.note__time { color: var(--muted); font-size: 14px; }
+
+/* ---------- /account ---------- */
+.sh-account { max-width: calc(1000px + 2 * var(--gutter)); }
+.sh-section { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--line); }
+.sh-section__label h2 { margin-bottom: 4px; }
+.sh-section__label p { margin: 0; font-size: 14px; line-height: 20px; max-width: 40ch; }
+.sh-section__body { min-width: 0; max-width: 560px; }
+@media (min-width: 1024px) { .sh-section { grid-template-columns: 240px 1fr; gap: 32px; } }
+.sh-form { display: grid; gap: 16px; }
+.sh-account .facts { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 8px 16px; margin: 0; }
+.sh-account .facts dt { color: var(--muted); font-size: 14px; line-height: 24px; }
+.sh-account .facts dd { margin: 0; overflow-wrap: anywhere; }
+.sh-account .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sh-account .row-actions form { margin: 0; }
+.sh-account .radios { border: 0; padding: 0; margin: 0; }
+.sh-account .alert { margin: 0; }
+.sh-account .btn .icon, .header-icon .icon { flex: none; }
+.dialog form.dialog__actions { margin-top: 24px; }

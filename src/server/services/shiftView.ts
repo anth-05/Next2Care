@@ -47,6 +47,11 @@ export interface ShiftDTO {
   departmentName: string;
   /** Arrival details; for a zzp'er only once the opdracht is offered to or placed with them. */
   departmentInfo: DepartmentInfoDTO | null;
+  /**
+   * Department address (street + city), for everyone who may see the opdracht: the zzp strip shows
+   * address + "Route" before sign-up (ui-spec 3.3, D7). Contact and arrival info stay in departmentInfo.
+   */
+  address?: string | null;
   date: string;
   start: string;
   end: string;
@@ -188,6 +193,7 @@ function toDTO(actor: Actor, s: LeanShift, ctx: ViewContext): ShiftDTO {
       showDeptInfo && dept
         ? { address: dept.address, arrivalInfo: dept.arrivalInfo, contactName: dept.contactName, contactPhone: dept.contactPhone }
         : null,
+    address: dept?.address || null,
     date: s.date,
     start: s.start,
     end: s.end,

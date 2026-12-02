@@ -160,3 +160,36 @@ See `.env.example` (all have defaults except `MONGODB_URI`): `MONGODB_URI`, `MON
 | `npm run retention` | Run the retention job now (also runs lazily once per 24 h from the app). |
 | `ALLOW_DEMO_SEED=true npm run seed:demo` | Clearly fake demo data (`@demo.invalid`) for a test database; prints invite links. |
 | `npm run i18n:gen` | Regenerate `src/i18n/copy.generated.ts` from the copy file. |
+
+## End-to-end tests
+
+Playwright (`@playwright/test` 1.63, Chromium) + `@axe-core/playwright`, in `e2e/`. Runs against `next start` on a built app with a seeded MongoDB test database. Nothing here runs against production.
+
+| File | What |
+|---|---|
+| `scripts/e2e-seed.ts` (`npm run e2e:seed`) | Deterministic seed. Needs `ALLOW_DEMO_SEED=true` and a `MONGODB_DB` whose name contains `e2e` (the database is **dropped** first). Dates relative to today (Europe/Amsterdam). Uses the real services, moving the service clock back for past opdrachten, so statuses, audit and meldingen are what the app produces. Writes `e2e/.output/seed.json` (ids, e-mails, one-time invite/reset links). |
+| `e2e/playwright.config.ts` | Projects in a chain, 1 worker: `setup` (logs in every account, stores sessions) → `capture` (screenshots, never fails on a missing screen) → `e2e` (auth, flows, sad flows, axe; these change data). Starts `next start -p 3100` itself unless `E2E_BASE_URL` is set. |
+| `e2e/auth.spec.ts` | Login/logout per role, generic error, lockout after 5 failures, invite → password → terms → role home (zzp, planner, admin), first-login terms gate, role guards. |
+| `e2e/flows.spec.ts` | Planner creates opdracht → zzp'er signs up in `/zzp/open` → admin "Plaatsing bevestigen" → zzp'er sees it; hours: submit → planner Akkoord → admin gefactureerd + betaald → zzp'er sees Betaald; offer: admin "Aanbieden aan …" → zzp'er "Opdracht aannemen". |
+| `e2e/sad-flows.spec.ts` | Opdracht form: past date, end = start, > 12 h, pauze ≥ duur give inline errors; double booking blocked (zzp + admin); BIG gate; cancel dialog shows the terms and requires a reason. |
+| `e2e/a11y.spec.ts` | axe (WCAG 2.1 A/AA) on the main page(s) per role at 1440 and 390 (+ dark home). All violations go to `summary.json`; serious/critical fail. |
+| `e2e/screenshots.spec.ts` | Every ui-spec route per role (`e2e/support/routes.ts`) at 390×844 @2x and 1440×900, full page, light; role homes also dark. `screenshots/<role>/<slug>-<width>[-dark].png` + `screenshots/index.html`. |
+| `e2e/summary-reporter.ts` | Writes `e2e/.output/summary.json` (passed/failed/fixme per test, axe per page, screenshot states) and the gallery. |
+
+Test accounts (all `@demo.invalid`, password = `E2E_PASSWORD` or the test-only default in the seed): admin, planner per institution (Zorgcentrum Demohof, Woonzorg Proefhaven), zzp'ers Sanne (verpleegkundige + VIG, BIG checked), Mehmet (verpleegkundige, no BIG check), Lotte (VIG, helpende, one unavailable day), Daan (begeleider, helpende), plus separate accounts for lockout, wrong password, terms gate and invites.
+
+Screens that are not built yet: a test that needs one calls `openScreen()`; a 404 or the "In opbouw" placeholder marks it `fixme` (TODO in the report) instead of failing. Later steps of a serial flow then become fixme too. Set `E2E_STRICT=true` to turn these into failures once all screens have landed.
+
+Run locally (needs a reachable MongoDB and a built app; do not run while others use the shared `.next`):
+
+```sh
+export MONGODB_URI=mongodb://localhost:27017 MONGODB_DB=n2c_e2e ALLOW_DEMO_SEED=true APP_URL=http://localhost:3100
+npm run build
+npm run e2e:seed          # reseed before every full run: flows change data
+npm run e2e               # or: npm run e2e -- e2e/auth.spec.ts
+npx playwright test -c e2e/playwright.config.ts --list   # works without a database
+```
+
+Output lands in `e2e/.output/` (git-ignored): `report/index.html`, `screenshots/index.html`, `summary.json`, `test-results/` (traces of failures).
+
+CI: `.github/workflows/e2e.yml` (push to main, manual run) with a `mongo:7` service: `npm ci` → `npx playwright install --with-deps chromium` → build → seed → `npm run e2e`. Always, also on failure, it force-pushes one orphan commit to the branch **`ci-screenshots`** with `screenshots/`, `report/`, `summary.json` and a `README.md` (commit, run link, step outcomes); then fails the job if Playwright failed. Fetch with `git fetch origin ci-screenshots && git worktree add ../n2c-shots origin/ci-screenshots` (or `git show origin/ci-screenshots:summary.json`). Requires repository Settings → Actions → General → Workflow permissions: "Read and write permissions" (the workflow also asks for `contents: write`) and no branch protection on `ci-screenshots`.

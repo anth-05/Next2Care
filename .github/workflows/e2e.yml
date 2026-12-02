@@ -1,0 +1,120 @@
+name: E2E
+
+# Playwright end-to-end tests + screenshots against `next start` with a seeded mongo:7 database.
+# Results (screenshots + gallery, HTML report, summary.json) are ALWAYS published as a single orphan
+# commit on the branch `ci-screenshots` (force-pushed each run), so they can be fetched with git.
+# Never pushes to main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: e2e-ci-screenshots
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      MONGODB_URI: mongodb://localhost:27017
+      MONGODB_DB: n2c_e2e
+      ALLOW_DEMO_SEED: "true"
+      APP_URL: http://localhost:3100
+      E2E_PORT: "3100"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        id: build
+        run: npm run build
+
+      - name: Seed the e2e database
+        id: seed
+        run: npm run e2e:seed
+
+      # Playwright starts `next start -p 3100` itself (webServer in e2e/playwright.config.ts) and waits for /api/health.
+      - name: Run Playwright (setup → screenshots → e2e + axe)
+        id: e2e
+        continue-on-error: true
+        run: npm run e2e
+
+      - name: Publish results to the ci-screenshots branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME_INSTALL: ${{ steps.install.outcome }}
+          OUTCOME_BUILD: ${{ steps.build.outcome }}
+          OUTCOME_SEED: ${{ steps.seed.outcome }}
+          OUTCOME_E2E: ${{ steps.e2e.outcome }}
+        run: |
+          set -euo pipefail
+          OUT=e2e/.output
+          PUB="$RUNNER_TEMP/ci-screenshots"
+          rm -rf "$PUB" && mkdir -p "$PUB"
+          [ -d "$OUT/screenshots" ] && cp -r "$OUT/screenshots" "$PUB/screenshots"
+          [ -d "$OUT/report" ] && cp -r "$OUT/report" "$PUB/report"
+          if [ -f "$OUT/summary.json" ]; then
+            cp "$OUT/summary.json" "$PUB/summary.json"
+          else
+            # Tests never ran (install/build/seed failed): publish a minimal summary instead.
+            printf '{"status":"not-run","steps":{"install":"%s","build":"%s","seed":"%s","e2e":"%s"},"totals":null}\n' \
+              "$OUTCOME_INSTALL" "$OUTCOME_BUILD" "$OUTCOME_SEED" "$OUTCOME_E2E" > "$PUB/summary.json"
+          fi
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          {
+            echo "# E2E results"
+            echo
+            echo "- Commit: \`$GITHUB_SHA\` ($GITHUB_REF_NAME)"
+            echo "- Run: $RUN_URL"
+            echo "- Steps: install=$OUTCOME_INSTALL, build=$OUTCOME_BUILD, seed=$OUTCOME_SEED, e2e=$OUTCOME_E2E"
+            echo "- Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "Open \`screenshots/index.html\` (gallery), \`report/index.html\` (Playwright report), \`summary.json\`."
+          } > "$PUB/README.md"
+          cd "$PUB"
+          git init -q -b ci-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "E2E results for ${GITHUB_SHA::7} (run $GITHUB_RUN_ID, e2e=$OUTCOME_E2E)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-screenshots
+          echo "Published to branch ci-screenshots" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$OLDPWD/$OUT/summary.json" ]; then
+            node -e 'const s=require(process.argv[1]);const t=s.totals;console.log(`passed ${t.passed}, failed ${t.failed}, fixme ${t.fixme}, skipped ${t.skipped}`)' "$OLDPWD/$OUT/summary.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Fail the job when the e2e tests failed
+        if: steps.e2e.outcome == 'failure'
+        run: |
+          echo "Playwright reported failures; see summary.json / report on the ci-screenshots branch."
+          exit 1

@@ -1,0 +1,10 @@
+/* Admin (beheer) styles. NOTE: the original file was destroyed by a runaway shell append on 2026-12-02;
+ * only the filter sheet survived. Full styles come back with the house-style redesign (docs/crew/redraw.md). */
+.adm-filter-sheet { display: grid; gap: 8px; }
+.adm-filter-sheet__summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; justify-self: start; }
+.adm-filter-sheet__on { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.adm-filter-sheet:not([data-open]) .adm-filter-sheet__panel { display: none; }
+@media (min-width: 1024px) {
+  .adm-filter-sheet__summary { display: none; }
+  .adm-filter-sheet:not([data-open]) .adm-filter-sheet__panel { display: block; }
+}

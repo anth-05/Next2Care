@@ -108,7 +108,11 @@ describe.skipIf(!HAS_DB)("admin: institutions, settings, zzp checks, dashboards,
     const me = await setNotifyPrefs(zzp, { muted: ["newOpdracht", "change"] });
     expect(me.notifyPrefs.muted).toEqual(["newOpdracht"]); // zzp cannot mute changes to own opdrachten
     await mk();
+    // Muted: still listed in /meldingen, but stored as read so the bell badge stays at 0.
     expect(await unreadCount(zzp)).toBe(0);
+    const after = await listNotifications(zzp);
+    expect(after.items).toHaveLength(2);
+    expect(after.items[0]).toMatchObject({ type: "newOpdracht", read: true });
     const renamed = await updateOwnAccount(zzp, { name: "Nieuwe Naam", lang: "en" });
     expect(renamed).toMatchObject({ name: "Nieuwe Naam", lang: "en" });
     expect((await getZzpProfile(zzp)).name).toBe("Nieuwe Naam");

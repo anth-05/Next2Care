@@ -2,13 +2,16 @@ import type { Types } from "mongoose";
 import { isMutable, NOTIFY_GROUP_OF, type CareFunction, type NotificationType } from "@/lib/constants";
 import { Notification, User, ZzpProfile } from "@/models";
 import type { Actor } from "./actor";
+import { now } from "./clock";
 import { isUnavailable } from "./rules";
 
 export type NotifyParams = Record<string, string | number | null | undefined>;
 
 /**
- * Create in-app notifications for the given user ids. Skips: the actor (never notify yourself),
- * inactive users, and users who muted this type's group (unless it cannot be muted for their role). Duplicates removed.
+ * Create in-app notifications for the given user ids. Skips the actor (never notify yourself) and inactive
+ * users. Users who muted this type's group still get the notification in /meldingen, but it is stored as
+ * already read, so it does not count in the bell badge (copy: "Je ziet ze altijd nog bij Meldingen").
+ * Types that cannot be muted for a role always arrive unread. Duplicates removed.
  */
 export async function notifyUsers(
   actor: Actor | null,
@@ -20,17 +23,17 @@ export async function notifyUsers(
   const ids = [...new Set(userIds.filter(Boolean).map(String))].filter((id) => !actor || id !== actor.id);
   if (!ids.length) return 0;
   const users = await User.find({ _id: { $in: ids }, active: true }, { _id: 1, role: 1, notifyPrefs: 1 }).lean();
+  if (!users.length) return 0;
   const group = NOTIFY_GROUP_OF[type];
-  const recipients = users.filter(
-    (u) => !group || !isMutable(type, u.role) || !(u.notifyPrefs?.muted ?? []).includes(group),
-  );
-  if (!recipients.length) return 0;
+  const isMuted = (u: (typeof users)[number]) =>
+    Boolean(group) && isMutable(type, u.role) && (u.notifyPrefs?.muted ?? []).includes(group!);
   const clean: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) if (v !== null && v !== undefined) clean[k] = String(v);
+  const at = now();
   await Notification.insertMany(
-    recipients.map((u) => ({ user: u._id, type, params: clean, shift: shiftId ?? null })),
+    users.map((u) => ({ user: u._id, type, params: clean, shift: shiftId ?? null, readAt: isMuted(u) ? at : null })),
   );
-  return recipients.length;
+  return users.length;
 }
 
 export async function adminIds(): Promise<string[]> {
